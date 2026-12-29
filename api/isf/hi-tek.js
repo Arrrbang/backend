@@ -41,7 +41,7 @@ async function build(data,template) {
  const wrapped=makeWrappedStyles(await z.file('xl/styles.xml').async('string'),original,wrapRefs);z.file('xl/styles.xml',wrapped.styles);
  for(let i=0;i<data.people.length;i++){
   const p=data.people[i],kor=[p.name,p.origin1,p.origin2,p.origin3].map(str).filter(Boolean).join('\n'),us=[p.name,p.destination,p.destination2,p.destination3].map(str).filter(Boolean).join('\n');
-  const identity=`여권 번호: ${str(p.passport)}  여권 발행국: REPUBLIC OF KOREA\n생년월일: ${str(p.birth)}`;
+  const identity=`[CUSTOMER INFO]\nPASSPORT#: ${str(p.passport)}  ISSUED COUNTRY: REPUBLIC OF KOREA  DOB: ${str(p.birth)}`;
   const pumex='NAME: PUMEX INTERNATIONAL MOVERS\nADD: #796-5 Pumex building Sulmundong ilsan dongku Goyangsi Kyeongkido, Korea';
   const container=str(p.container).match(/\b[A-Z]{4}\d{7}\b/i)[0].toUpperCase();
   const values={B9:str(data.mbl),B10:str(p.hbl),F10:FORWARDERS[data.forwarder],B11:container,B12:str(data.etd),A16:kor,A19:us,A22:identity,A25:identity,A28:kor,A31:us,A34:'REPUBLIC OF KOREA',A48:pumex,A51:pumex};
