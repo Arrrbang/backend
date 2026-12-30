@@ -44,7 +44,7 @@ async function build(data,template) {
   const identity=`[CUSTOMER INFO]\nPASSPORT#: ${str(p.passport)}  ISSUED COUNTRY: REPUBLIC OF KOREA  DOB: ${str(p.birth)}`;
   const pumex='NAME: PUMEX INTERNATIONAL MOVERS\nADD: #796-5 Pumex building Sulmundong ilsan dongku Goyangsi Kyeongkido, Korea';
   const container=str(p.container).match(/\b[A-Z]{4}\d{7}\b/i)[0].toUpperCase();
-  const values={B9:str(data.mbl),B10:str(p.hbl),F10:FORWARDERS[data.forwarder],B11:container,B12:str(data.etd),A16:kor,A19:us,A22:identity,A25:identity,A28:kor,A31:us,A34:'REPUBLIC OF KOREA',A48:pumex,A51:pumex};
+  const values={B9:str(data.mbl),B10:str(p.hbl),F10:FORWARDERS[data.forwarder],B11:container,B12:str(data.etd),A16:kor,A19:us,A22:identity,A25:identity,A28:kor,A31:us,A34:'REPUBLIC OF KOREA',A39:'USED HOUSEHOLD GOODS & PERSONAL EFFECTS',D39:'980400',A48:pumex,A51:pumex};
   let xml=original;for(const [ref,value] of Object.entries(values))xml=setCell(xml,ref,value,wrapRefs.includes(ref)?wrapped.map:null);
   z.file(i===0?sheetPath:'xl/worksheets/hitek-person-2.xml',xml);
  }
